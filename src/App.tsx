@@ -1,6 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
 import BottomNav from './design-system/BottomNav/BottomNav'
 import HomeScreen from './features/home/HomeScreen'
+import ExploreScreen from './features/explore/ExploreScreen'
+import ArenaScreen from './features/arena/ArenaScreen'
+import CreateGameScreen from './features/creategame/CreateGameScreen'
+import GameScreen from './features/game/GameScreen'
+import PaymentScreen from './features/payment/PaymentScreen'
+import ConfirmedScreen from './features/confirmed/ConfirmedScreen'
 
 function Stub({ title }: { title: string }) {
   return (
@@ -17,14 +23,14 @@ export default function App() {
       <div className="sc-app__content">
         <Routes>
           <Route path="/" element={<HomeScreen />} />
+          <Route path="/buscar" element={<ExploreScreen />} />
+          <Route path="/arena/:id" element={<ArenaScreen />} />
+          <Route path="/criar" element={<CreateGameScreen />} />
+          <Route path="/jogo/:id" element={<GameScreen />} />
+          <Route path="/pagar/:id" element={<PaymentScreen />} />
+          <Route path="/confirmado/:id" element={<ConfirmedScreen />} />
           <Route path="/jogos" element={<Stub title="Meus jogos" />} />
-          <Route path="/buscar" element={<Stub title="Buscar quadra" />} />
           <Route path="/perfil" element={<Stub title="Perfil" />} />
-          <Route path="/arena/:id" element={<Stub title="Arena" />} />
-          <Route path="/criar" element={<Stub title="Criar jogo" />} />
-          <Route path="/jogo/:id" element={<Stub title="Jogo" />} />
-          <Route path="/pagar/:id" element={<Stub title="Pagar cota" />} />
-          <Route path="/confirmado/:id" element={<Stub title="Fechou!" />} />
           <Route path="*" element={<Stub title="SportConnect" />} />
         </Routes>
       </div>

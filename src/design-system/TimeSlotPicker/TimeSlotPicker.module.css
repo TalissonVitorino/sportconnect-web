@@ -1,0 +1,42 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 0 10px;
+  border-radius: var(--sc-radius-md);
+  border: 1.5px solid var(--sc-outline);
+  background: var(--sc-surface-container-lowest);
+  color: var(--sc-on-surface);
+}
+.hora { font-size: 18px; font-weight: 700; }
+.estado { font-size: 12px; font-weight: 600; opacity: 0.85; }
+
+.disponivel { }
+.ocupado {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--sc-surface-container-high),
+    var(--sc-surface-container-high) 5px,
+    var(--sc-surface-container) 5px,
+    var(--sc-surface-container) 10px
+  );
+  color: var(--sc-on-surface-variant);
+  border-color: var(--sc-surface-container-high);
+  cursor: not-allowed;
+}
+.prereservado {
+  background: var(--sc-warning-container);
+  color: var(--sc-on-warning-container);
+  border-color: var(--sc-warning);
+}
+.selected {
+  background: var(--sc-primary);
+  color: var(--sc-on-primary);
+  border-color: var(--sc-primary);
+}

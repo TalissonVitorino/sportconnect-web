@@ -1,0 +1,7 @@
+.screen { display: flex; flex-direction: column; }
+.hint {
+  text-align: center;
+  color: var(--sc-on-surface-variant);
+  font-size: 13px;
+  margin-top: 16px;
+}

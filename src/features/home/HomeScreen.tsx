@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { GAMES } from '../../data/games'
+import { useGameFlow } from '../../state/GameFlowContext'
 import GameCard from '../../design-system/GameCard/GameCard'
 import Button from '../../design-system/Button/Button'
 import Icon from '../../design-system/Icon'
@@ -7,8 +7,9 @@ import styles from './HomeScreen.module.css'
 
 export default function HomeScreen() {
   const navigate = useNavigate()
-  const proximos = GAMES.filter((g) => g.voceOrganiza)
-  const comVaga = GAMES.filter((g) => g.vagasAbertas)
+  const { games } = useGameFlow()
+  const proximos = games.filter((g) => g.voceOrganiza)
+  const comVaga = games.filter((g) => g.vagasAbertas)
 
   return (
     <div className={styles.screen}>

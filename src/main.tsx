@@ -4,11 +4,14 @@ import { BrowserRouter } from 'react-router-dom'
 import './styles/tokens.css'
 import './styles/global.css'
 import App from './App'
+import { GameFlowProvider } from './state/GameFlowContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <GameFlowProvider>
+        <App />
+      </GameFlowProvider>
     </BrowserRouter>
   </StrictMode>,
 )
