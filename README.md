@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# SportConnect Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Versão **web** do SportConnect (app de esportes amadores: reserva de quadra + **rateio** por Pix),
+feita para a disciplina de **Arquitetura de Front-end**. É um app **separado** do app Kotlin Multiplatform
+original — reaproveita o mesmo design (cores, tipografia e componentes, a partir de `design-tokens.json`).
 
-Currently, two official plugins are available:
+## Como rodar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Abre em http://localhost:5173. Build de produção: `npm run build` (saída em `dist/`). Testes: `npm test`.
+
+## O fluxo "Fechou o jogo"
+
+Início → **Buscar quadra** → **Arena + horários** → **Criar jogo** (rateio) → **Jogo / convite** →
+**Pagamento Pix** (simulado) → **Fechou!** — a reserva só confirma quando **todas as cotas** são pagas.
+
+## Decisões de arquitetura (itens avaliados)
+
+| Item | Escolha | Por quê |
+|---|---|---|
+| Framework/biblioteca core | **React + Vite** | Declarativo e por componentes (próximo do Compose do app); ecossistema grande; dev server e build rápidos. |
+| Linguagem | **TypeScript** | Tipagem estática; os mesmos modelos de dados em todo o app. |
+| Padrão arquitetural | **SPA** (React Router) | Uma página; troca de telas no cliente, sem recarregar; consome dados em memória (fake). |
+| Estilo arquitetural | **Monólito modular** | Um app só, organizado por *feature* (`src/features/*`), com design system e dados separados. |
+| Padrão de CSS | **CSS Modules + design tokens** | Estilo isolado por componente; cores/raios/espaços vêm de variáveis CSS (`tokens.css`), espelhando o design system do app. |
+
+## Estrutura
+
+```
+src/
+  styles/        tokens.css (design tokens) + global.css
+  design-system/ componentes SC* (Button, GameCard, CourtCard, SportBadge, StatusBadge,
+                 SplitProgress, TimeSlotPicker, PriceBreakdown, PixSheet, BottomNav…)
+  features/      telas (home, explore, arena, creategame, game, payment, confirmed)
+  data/          modelos + dados fictícios (esportes, arenas, jogos)
+  lib/money.ts   rateio e formatação de dinheiro (em centavos) — com testes
+  state/         GameFlowContext (criar jogo, pagar cota, fechar)
+```
+
+> Projeto acadêmico: dados fictícios e Pix simulado (confirma sozinho). Não toca no app KMP.
