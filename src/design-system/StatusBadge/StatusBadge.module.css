@@ -1,0 +1,15 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: var(--sc-radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.aguardando { background: var(--sc-warning-container); color: var(--sc-on-warning-container); }
+.confirmado { background: var(--sc-success-container); color: var(--sc-on-success-container); }
+.cancelado { background: var(--sc-error-container); color: var(--sc-on-error-container); }
+.expirado { background: var(--sc-surface-container-highest); color: var(--sc-on-surface-variant); }
+.concluido { background: var(--sc-tertiary-container); color: var(--sc-on-tertiary-container); }

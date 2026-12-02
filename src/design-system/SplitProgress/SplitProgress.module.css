@@ -1,0 +1,12 @@
+.bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+.seg {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--sc-radius-full);
+  background: var(--sc-surface-container-highest);
+}
+.on { background: var(--sc-primary); }

@@ -1,0 +1,62 @@
+.card {
+  position: relative;
+  background: var(--sc-surface-container-lowest);
+  border-radius: var(--sc-radius-xl);
+  padding: 18px 18px 18px 22px;
+  box-shadow: var(--sc-shadow-card);
+  border: 1px solid var(--sc-outline-variant);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.05s ease;
+}
+.card:hover { box-shadow: 0 2px 4px rgba(25, 28, 25, 0.08), 0 6px 16px rgba(25, 28, 25, 0.12); }
+.card:active { transform: translateY(1px); }
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--accent);
+}
+
+.head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.orgChip {
+  display: inline-block;
+  background: var(--sc-secondary-container);
+  color: var(--sc-on-secondary-container);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--sc-radius-full);
+  margin-bottom: 10px;
+}
+
+.title { font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sc-on-surface-variant);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.progress { margin: 12px 0 14px; }
+
+.foot { display: flex; align-items: center; gap: 16px; }
+.cota { display: flex; flex-direction: column; }
+.cotaLabel { font-size: 13px; color: var(--sc-on-surface-variant); }
+.cotaValue { font-size: 24px; color: var(--sc-on-surface); }
+.prazo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--sc-on-surface);
+  font-weight: 700;
+  font-size: 15px;
+}
