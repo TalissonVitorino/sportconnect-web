@@ -1,0 +1,97 @@
+/* SportConnect — design tokens (tema claro) portados de
+   sportconnect/docs/05-visual-design.md e design-tokens.json */
+:root {
+  /* Fontes */
+  --sc-font-display: "Saira Condensed", "Roboto Condensed", system-ui, sans-serif;
+  --sc-font-body: "Atkinson Hyperlegible", Roboto, system-ui, sans-serif;
+  --sc-font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  /* Cores de marca */
+  --sc-brand-verde: #00E46E;
+  --sc-brand-verde-profundo: #006D31;
+  --sc-brand-laranja: #EE6800;
+  --sc-brand-azul: #2E70F0;
+  --sc-brand-grafite: #191C19;
+  --sc-brand-cal: #F5FBF6;
+
+  /* Papéis Material 3 — claro */
+  --sc-primary: #006D31;
+  --sc-on-primary: #FFFFFF;
+  --sc-primary-container: #27F37A;
+  --sc-on-primary-container: #002107;
+  --sc-primary-bright: #00E46E;      /* energia: FAB, nav selecionado, faixa "fechou" */
+
+  --sc-secondary: #9E4200;
+  --sc-on-secondary: #FFFFFF;
+  --sc-secondary-container: #FFDBC9;
+  --sc-on-secondary-container: #2E1500;
+
+  --sc-tertiary: #0058CA;
+  --sc-on-tertiary: #FFFFFF;
+  --sc-tertiary-container: #DFE0FF;
+  --sc-on-tertiary-container: #001945;
+
+  --sc-error: #BF0025;
+  --sc-on-error: #FFFFFF;
+  --sc-error-container: #FFDAD6;
+  --sc-on-error-container: #3F0400;
+
+  --sc-success: #006C47;
+  --sc-on-success: #FFFFFF;
+  --sc-success-container: #A9F2CC;
+  --sc-on-success-container: #002113;
+
+  --sc-warning: #7D5800;
+  --sc-on-warning: #FFFFFF;
+  --sc-warning-container: #FFDEAE;
+  --sc-on-warning-container: #261A00;
+
+  /* Superfícies / neutros (tingidos de verde) */
+  --sc-background: #F5FBF6;
+  --sc-on-background: #191C19;
+  --sc-surface: #F5FBF6;
+  --sc-on-surface: #191C19;
+  --sc-on-surface-variant: #3F4941;
+  --sc-surface-variant: #D9E6DB;
+  --sc-surface-container-lowest: #FFFFFF;
+  --sc-surface-container-low: #EFF5F0;
+  --sc-surface-container: #EAEFEB;
+  --sc-surface-container-high: #E4E9E5;
+  --sc-surface-container-highest: #DEE4DF;
+  --sc-outline: #6F7A71;
+  --sc-outline-variant: #C2C8C3;
+
+  /* Raio (Material 3 shapes) */
+  --sc-radius-sm: 8px;
+  --sc-radius-md: 12px;
+  --sc-radius-lg: 16px;
+  --sc-radius-xl: 20px;
+  --sc-radius-2xl: 28px;
+  --sc-radius-full: 999px;
+
+  /* Espaçamento — grade 8pt */
+  --sc-space-1: 4px;
+  --sc-space-2: 8px;
+  --sc-space-3: 12px;
+  --sc-space-4: 16px;
+  --sc-space-5: 20px;
+  --sc-space-6: 24px;
+  --sc-space-8: 32px;
+  --sc-space-10: 40px;
+
+  /* Sombra */
+  --sc-shadow-card: 0 1px 2px rgba(25, 28, 25, .06), 0 2px 6px rgba(25, 28, 25, .08);
+  --sc-shadow-fab: 0 4px 12px rgba(0, 109, 49, .30);
+
+  /* Cores por esporte: container / onContainer / acento (claro) */
+  --sc-sport-society-c: #C3EEBD;      --sc-sport-society-on: #072100;      --sc-sport-society-a: #006E19;
+  --sc-sport-futsal-c: #E9DDFF;       --sc-sport-futsal-on: #0C0961;       --sc-sport-futsal-a: #664DAF;
+  --sc-sport-volei-c: #D3E4FF;        --sc-sport-volei-on: #001D35;        --sc-sport-volei-a: #0062A0;
+  --sc-sport-voleipraia-c: #FCDFAA;   --sc-sport-voleipraia-on: #241A00;   --sc-sport-voleipraia-a: #775A00;
+  --sc-sport-futevolei-c: #92F3F0;    --sc-sport-futevolei-on: #00201F;    --sc-sport-futevolei-a: #006A69;
+  --sc-sport-beachtennis-c: #FFDADA;  --sc-sport-beachtennis-on: #41000B;  --sc-sport-beachtennis-a: #B22640;
+  --sc-sport-padel-c: #BEE9FF;        --sc-sport-padel-on: #001F2A;        --sc-sport-padel-a: #006684;
+  --sc-sport-tenis-c: #E3E7AC;        --sc-sport-tenis-on: #1C1D00;        --sc-sport-tenis-a: #586400;
+  --sc-sport-basquete-c: #FFDBC9;     --sc-sport-basquete-on: #2E1500;     --sc-sport-basquete-a: #9D4404;
+  --sc-sport-handebol-c: #FFD8EB;     --sc-sport-handebol-on: #3D0028;     --sc-sport-handebol-a: #A82879;
+}
