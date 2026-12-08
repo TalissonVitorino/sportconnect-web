@@ -6,6 +6,19 @@
   --sc-font-body: "Atkinson Hyperlegible", Roboto, system-ui, sans-serif;
   --sc-font-mono: "Roboto Mono", ui-monospace, monospace;
 
+  /* Escala de texto (rem: respeita o tamanho de letra escolhido no navegador). Nada abaixo de 16px. */
+  --sc-text-sm: 1rem;
+  --sc-text-md: 1.125rem;
+  --sc-text-lg: 1.25rem;
+  --sc-text-xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --sc-text-title: clamp(2.125rem, 1.7rem + 1.8vw, 3rem);
+  --sc-text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+
+  /* Largura do site */
+  --sc-page-max: 80rem;
+  --sc-page-gutter: clamp(1rem, 4vw, 3rem);
+  --sc-header-height: 4.5rem;
+
   /* Cores de marca */
   --sc-brand-verde: #00E46E;
   --sc-brand-verde-profundo: #006D31;

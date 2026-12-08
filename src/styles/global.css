@@ -1,49 +1,110 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html, body { height: 100%; }
+
+html { scroll-padding-top: calc(var(--sc-header-height) + 1rem); }
 
 body {
   font-family: var(--sc-font-body);
+  font-size: var(--sc-text-md);
+  line-height: 1.5;
   color: var(--sc-on-surface);
-  background: #0c130d; /* fundo escuro em volta do "app" */
+  background: var(--sc-background);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-#root { min-height: 100%; display: flex; justify-content: center; }
-
-/* O app como uma coluna de celular, centralizada */
-.sc-app {
-  width: 100%;
-  max-width: 440px;
-  height: 100vh;
-  background: var(--sc-background);
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 0 48px rgba(0, 0, 0, .35);
-}
-.sc-app__content {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: var(--sc-space-6) var(--sc-space-5) var(--sc-space-6);
-}
-
-h1, h2, h3, h4 { font-family: var(--sc-font-body); font-weight: 700; line-height: 1.15; }
-p { line-height: 1.4; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h1 { font-family: var(--sc-font-display); font-size: var(--sc-text-title); line-height: 1.05; }
+h2 { font-size: var(--sc-text-xl); }
+h3 { font-size: var(--sc-text-lg); }
 a { color: var(--sc-primary); text-decoration: none; }
-button { font-family: inherit; cursor: pointer; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
 ul { list-style: none; padding: 0; }
 
-/* Números/preços em tipo de placar */
+:focus-visible { outline: 3px solid var(--sc-tertiary); outline-offset: 3px; }
+
+/* Estrutura da página */
+.sc-site { min-height: 100dvh; display: flex; flex-direction: column; }
+.sc-main { flex: 1; padding-bottom: clamp(3rem, 6vw, 5rem); }
+.sc-main:focus { outline: none; }
+.sc-container {
+  width: 100%;
+  max-width: calc(var(--sc-page-max) + 2 * var(--sc-page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--sc-page-gutter);
+}
+.sc-page { padding-top: clamp(1.5rem, 4vw, 3rem); }
+
+/* Grade de cards: 1 coluna no celular, 2 no tablet, 3 no computador */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+}
+
+/* Conteúdo + coluna lateral fixa; empilha abaixo de 1024px */
+.sc-split { display: grid; gap: 2rem; align-items: start; }
+.sc-split > * { min-width: 0; }
+@media (min-width: 64rem) {
+  .sc-split { grid-template-columns: minmax(0, 1fr) 25rem; gap: 3.5rem; }
+  .sc-sticky { position: sticky; top: calc(var(--sc-header-height) + 1.5rem); }
+}
+
+.sc-panel {
+  background: var(--sc-surface-container-lowest);
+  border: 1px solid var(--sc-outline-variant);
+  border-radius: var(--sc-radius-xl);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+/* Números e preços em tipo de placar */
 .sc-num { font-family: var(--sc-font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.sc-skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  background: var(--sc-primary);
+  color: var(--sc-on-primary);
+  border-radius: var(--sc-radius-md);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.sc-skip:focus { transform: none; }
 
 .material-symbols-rounded {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   user-select: none;
   line-height: 1;
+  flex-shrink: 0;
 }
-.material-symbols-rounded.fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+.material-symbols-rounded.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 
-/* Scrollbar discreta */
-.sc-app__content::-webkit-scrollbar { width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.sc-muted { color: var(--sc-on-surface-variant); }
+.sc-stack { display: grid; gap: 1.25rem; justify-items: start; }
+.sc-stack > * { min-width: 0; max-width: 100%; }
+.sc-form { display: grid; gap: 1.5rem; max-width: 40rem; }
+.sc-form > * { min-width: 0; }
+.sc-section { margin-top: clamp(2rem, 4vw, 3rem); }
+.sc-section > h2 { margin-bottom: 1rem; }
+.sc-cols { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.sc-meta { display: flex; align-items: flex-start; gap: 0.625rem; }
+.sc-meta > :first-child { margin-top: 0.125rem; }
+.sc-lines li { padding-block: 1rem; border-bottom: 1px solid var(--sc-outline-variant); }
+.sc-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+.sc-link { border: none; padding: 0; background: none; color: var(--sc-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.sc-toast { position: fixed; inset: auto 1rem 1.5rem; z-index: 30; display: flex; justify-content: center; pointer-events: none; }
+.sc-toast p { max-width: 36rem; padding: 0.875rem 1.5rem; border-radius: var(--sc-radius-lg); background: var(--sc-on-surface); color: var(--sc-surface); font-weight: 700; }
+.sc-offline { padding: 0.625rem 1rem; background: var(--sc-warning-container); color: var(--sc-on-warning-container); text-align: center; font-weight: 700; }
+
+/* Links no meio do texto: sublinhados, para não depender só da cor. */
+p a:not([class]), [class*='notice'] div a { text-decoration: underline; text-underline-offset: 0.2em; }
