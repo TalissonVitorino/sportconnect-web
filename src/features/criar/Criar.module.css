@@ -1,0 +1,15 @@
+.steps { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 2.25rem; padding: 0; list-style: none; color: var(--sc-on-surface-variant); }
+.steps li { display: flex; align-items: center; gap: 0.625rem; }
+.steps span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--sc-surface-container-highest); font-weight: 700; }
+.steps [aria-current] { color: var(--sc-on-surface); font-weight: 700; }
+.steps [aria-current] span { background: var(--sc-primary-bright); color: var(--sc-on-primary-container); }
+.steps [data-done] span { background: var(--sc-primary); color: var(--sc-on-primary); }
+@media (max-width: 47.99rem) { .steps li:not([aria-current]) { font-size: 0; gap: 0; } .steps { gap: 0.75rem; } .steps span { font-size: 1.125rem; } }
+.label { margin-bottom: 1rem; }
+.options { display: grid; gap: 0.75rem; min-width: 0; padding: 0; border: none; }
+.options legend { margin-bottom: 1rem; padding: 0; font-size: var(--sc-text-xl); font-weight: 700; line-height: 1.2; }
+.review li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; }
+.review li > span { grid-column: 1; color: var(--sc-on-surface-variant); }
+.review strong { grid-column: 1; }
+.review button { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
