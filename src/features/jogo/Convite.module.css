@@ -1,0 +1,5 @@
+.message { display: grid; gap: 0.375rem; font-weight: 700; }
+.message textarea { width: 100%; padding: 1rem; border: 2px solid var(--sc-outline); border-radius: var(--sc-radius-md); background: var(--sc-surface-container-lowest); color: inherit; font: inherit; font-weight: 400; resize: vertical; }
+.by { margin-bottom: 0.5rem; font-size: var(--sc-text-lg); font-weight: 700; color: var(--sc-primary); }
+.facts { display: grid; gap: 0.75rem; margin-block: 1.5rem; font-size: var(--sc-text-lg); }
+.names { margin-top: 0.75rem; }
