@@ -23,7 +23,11 @@ A reserva só confirma quando **todas as cotas** são pagas.
 
 ### Para apresentar
 
-- O site abre logado como Rafael. Para entrar com outra conta, use qualquer celular e o código `123456`.
+- **Login temporário (demonstração):** ao abrir o site, a primeira tela pede só um nome, e **qualquer nome é aceito**
+  (vazio vira "Visitante"). A conta usada é a do Rafael, com o nome digitado, para manter a arena e os jogos de exemplo.
+  Não há senha nem verificação. **Este login é provisório** e deve ser removido ou substituído depois da apresentação:
+  apague `src/features/demo/` e o `PortaoDemo` em `src/main.tsx`.
+- O login real fica em `/entrar`: qualquer celular com o código `123456`.
 - Na página de um jogo, a parte **Demonstração** simula a galera pagando e o fim do prazo.
 - O Pix confirma sozinho em cerca de 12 segundos. Cartões de teste: `4111 1111 1111 1111` (aprovado) e `4000 0000 0000 0002` (recusado).
 - **Ajuda > Reiniciar demonstração** volta tudo ao início.
@@ -46,6 +50,7 @@ src/
   design-system/  componentes reutilizáveis (Button, GameCard, StatusBadge, campos, janelas)
   layout/         cabeçalho, rodapé e aviso de sem internet
   features/       telas: home, explore, arena, criar, jogo, pagamento, conta, minha-arena
+                  e demo (login temporário de apresentação, a remover depois)
   data/           modelos e dados de demonstração
   lib/            regras puras: rateio, prazos, agenda, repasses (com testes)
   state/          estado único do site, salvo no navegador
