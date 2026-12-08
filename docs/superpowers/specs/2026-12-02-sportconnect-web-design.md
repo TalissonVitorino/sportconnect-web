@@ -7,7 +7,7 @@ App **web separado** que demonstra o SportConnect com stack web. O trabalho fina
 **Arquitetura de Front-end** (PUC Minas, Prof. Samuel Martins) exige React/Vue/Angular + JS/TS + CSS —
 não Kotlin. Objetivo: ter algo **rodando para apresentar ao professor** e, depois, a representação
 arquitetural (diagrama + ferramentas) descrevendo essa stack. **Não toca** no app KMP existente
-(`sportconnect`).
+(app KMP SportConnect, repositório separado).
 
 ## Metas
 - Rodar localmente (`npm run dev`) e ser clicável de ponta a ponta.
@@ -50,7 +50,7 @@ arquitetural (diagrama + ferramentas) descrevendo essa stack. **Não toca** no a
 - **Dados:** TypeScript com arenas/jogos/esportes fictícios, inspirados na demo do app
   (Arena Vila Madalena, jogo RACHA8, organizador Rafael, etc.).
 - **Dinheiro:** em centavos (Long→number), nunca float; rateio com a sobra indo pra cota do organizador.
-- **Local:** `sportconnect-web` (repo próprio, git).
+- **Repositório:** este projeto (repo próprio, git).
 
 ## O que fica a cargo do builder
 - O conjunto mínimo de componentes SC* para o fluxo e o nível de fidelidade por tela.

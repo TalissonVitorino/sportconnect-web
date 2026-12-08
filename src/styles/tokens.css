@@ -1,5 +1,5 @@
 /* SportConnect — design tokens (tema claro) portados de
-   sportconnect/docs/05-visual-design.md e design-tokens.json */
+   docs/05-visual-design.md do app KMP SportConnect e design-tokens.json */
 :root {
   /* Fontes */
   --sc-font-display: "Saira Condensed", "Roboto Condensed", system-ui, sans-serif;

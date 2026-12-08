@@ -13,8 +13,8 @@
 ## Global Constraints
 - Stack: React 18 + Vite + TypeScript; React Router v6; CSS Modules + variáveis CSS. Sem backend.
 - **Fidelidade visual:** cores, tipografia e componentes do SportConnect. Fonte de tokens:
-  `sportconnect/docs/design-tokens.json`. Referência de telas (imagens):
-  `sportconnect/build-screens/` (`app-explore`, `app-arena`, `app-slots`,
+  `docs/design-tokens.json` do app KMP SportConnect. Referência de telas (imagens):
+  `build-screens/` do app KMP SportConnect (`app-explore`, `app-arena`, `app-slots`,
   `app-create-rule`, `app-game`, `app-invite`, `app-pix`, `app-pix-paid`, `app-fechou`).
 - Cores de marca: Verde Quadra `#00E46E` (primária escura 40 = `#006D31`), Laranja Saibro `#EE6800`,
   Azul Refletor `#2E70F0`, Grafite Noturno `#191C19`, Cal de Quadra `#F5FBF6`. Tema **claro** na demo.
