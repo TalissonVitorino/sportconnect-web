@@ -13,10 +13,20 @@ npm run dev
 
 Abre em http://localhost:5173. Build de produção: `npm run build` (saída em `dist/`). Testes: `npm test`.
 
-## O fluxo "Fechou o jogo"
+## O que o site faz
 
-Início → **Buscar quadra** → **Arena + horários** → **Criar jogo** (rateio) → **Jogo / convite** →
-**Pagamento Pix** (simulado) → **Fechou!** — a reserva só confirma quando **todas as cotas** são pagas.
+- **Atleta:** buscar quadra (lista e mapa), reservar, dividir o valor, convidar, pagar por Pix ou cartão, resolver
+  falta de pagamento, lista de espera, avaliação, recibos e reembolsos.
+- **Minha Arena:** painel, agenda com bloqueios, reservas, quadras e preços, repasses, relatórios, regras e cadastro.
+
+A reserva só confirma quando **todas as cotas** são pagas.
+
+### Para apresentar
+
+- O site abre logado como Rafael. Para entrar com outra conta, use qualquer celular e o código `123456`.
+- Na página de um jogo, a parte **Demonstração** simula a galera pagando e o fim do prazo.
+- O Pix confirma sozinho em cerca de 12 segundos. Cartões de teste: `4111 1111 1111 1111` (aprovado) e `4000 0000 0000 0002` (recusado).
+- **Ajuda > Reiniciar demonstração** volta tudo ao início.
 
 ## Decisões de arquitetura (itens avaliados)
 
@@ -24,7 +34,7 @@ Início → **Buscar quadra** → **Arena + horários** → **Criar jogo** (rate
 |---|---|---|
 | Framework/biblioteca core | **React + Vite** | Declarativo e por componentes (próximo do Compose do app); ecossistema grande; dev server e build rápidos. |
 | Linguagem | **TypeScript** | Tipagem estática; os mesmos modelos de dados em todo o app. |
-| Padrão arquitetural | **SPA** (React Router) | Uma página; troca de telas no cliente, sem recarregar; consome dados em memória (fake). |
+| Padrão arquitetural | **SPA** (React Router) | Uma página; troca de telas no cliente, sem recarregar; dados fictícios salvos no navegador (`localStorage`). |
 | Estilo arquitetural | **Monólito modular** | Um app só, organizado por *feature* (`src/features/*`), com design system e dados separados. |
 | Padrão de CSS | **CSS Modules + design tokens** | Estilo isolado por componente; cores/raios/espaços vêm de variáveis CSS (`tokens.css`), espelhando o design system do app. |
 
@@ -32,13 +42,13 @@ Início → **Buscar quadra** → **Arena + horários** → **Criar jogo** (rate
 
 ```
 src/
-  styles/        tokens.css (design tokens) + global.css
-  design-system/ componentes SC* (Button, GameCard, CourtCard, SportBadge, StatusBadge,
-                 SplitProgress, TimeSlotPicker, PriceBreakdown, PixSheet, BottomNav…)
-  features/      telas (home, explore, arena, creategame, game, payment, confirmed)
-  data/          modelos + dados fictícios (esportes, arenas, jogos)
-  lib/money.ts   rateio e formatação de dinheiro (em centavos) — com testes
-  state/         GameFlowContext (criar jogo, pagar cota, fechar)
+  styles/         tokens.css (design tokens) + global.css
+  design-system/  componentes reutilizáveis (Button, GameCard, StatusBadge, campos, janelas)
+  layout/         cabeçalho, rodapé e aviso de sem internet
+  features/       telas: home, explore, arena, criar, jogo, pagamento, conta, minha-arena
+  data/           modelos e dados de demonstração
+  lib/            regras puras: rateio, prazos, agenda, repasses (com testes)
+  state/          estado único do site, salvo no navegador
 ```
 
-> Projeto acadêmico: dados fictícios e Pix simulado (confirma sozinho). Não toca no app KMP.
+> Projeto acadêmico: arenas, pessoas e pagamentos são fictícios. Não toca no app KMP.
