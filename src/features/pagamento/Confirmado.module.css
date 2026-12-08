@@ -1,0 +1,9 @@
+.screen { padding-block: clamp(3rem, 8vw, 6rem); background: var(--sc-primary-bright); color: var(--sc-on-primary-container); font-size: var(--sc-text-lg); }
+.badge { display: grid; place-items: center; width: 7rem; height: 7rem; margin-bottom: 1.5rem; border-radius: 50%; background: var(--sc-on-primary-container); color: var(--sc-primary-bright); animation: pop 0.4s ease; }
+@keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.08); } }
+.screen h1 { font-size: clamp(5rem, 16vw, 11rem); line-height: 0.85; }
+.sub { margin: 1.5rem 0 0.75rem; font-size: var(--sc-text-xl); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.actions > * { border-color: currentColor; }
+.actions > :not(:first-child) { color: inherit; }
+.actions > :last-child { border-color: transparent; }
