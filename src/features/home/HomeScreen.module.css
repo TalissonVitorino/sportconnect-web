@@ -1,52 +1,31 @@
-.screen { position: relative; }
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-.greeting { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
-.bell {
-  position: relative;
-  background: transparent;
-  border: none;
+.hero { position: relative; overflow: hidden; background: var(--sc-primary); color: var(--sc-on-primary); }
+.lines { position: absolute; top: 0; right: 0; height: 100%; color: var(--sc-primary-bright); opacity: 0.35; }
+@media (max-width: 79.99rem) { .lines { opacity: 0.12; } }
+@media (max-width: 47.99rem) { .lines { display: none; } }
+.heroInner { position: relative; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+.heroTitle { max-width: 14em; font-size: var(--sc-text-hero); line-height: 1; }
+.heroText { max-width: 34rem; margin-top: 1rem; font-size: var(--sc-text-lg); }
+.search {
+  display: grid;
+  gap: 1rem;
+  max-width: 56rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding: 1.25rem;
+  background: var(--sc-surface-container-lowest);
+  border-radius: var(--sc-radius-xl);
   color: var(--sc-on-surface);
-  padding: 4px;
 }
-.badge {
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  background: var(--sc-error);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  min-width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
+.field { display: grid; gap: 0.25rem; font-weight: 700; }
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 1rem;
+  background: var(--sc-surface-container-lowest);
+  border: 2px solid var(--sc-outline);
+  border-radius: var(--sc-radius-md);
+  font-weight: 400;
 }
-.section {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--sc-on-surface-variant);
-  margin: 24px 0 14px;
-}
-.list { display: flex; flex-direction: column; gap: 18px; }
-
-.fabWrap {
-  position: sticky;
-  bottom: 12px;
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 18px;
-  pointer-events: none;
-}
-.fabWrap > * {
-  pointer-events: auto;
-  padding: 16px 24px;
-  font-size: 16px;
-}
+@media (min-width: 48rem) { .search { grid-template-columns: 1.4fr 1fr auto; align-items: end; } }
+.section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.section > h2 { margin-bottom: 1.25rem; }

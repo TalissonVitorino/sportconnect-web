@@ -1,0 +1,59 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--sc-surface-container-lowest);
+  border-bottom: 1px solid var(--sc-outline-variant);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--sc-header-height); }
+.logo { display: flex; }
+.logo img { height: 2.375rem; width: auto; display: block; }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  margin-right: -0.75rem;
+  border: none;
+  background: none;
+  font-weight: 700;
+}
+
+.nav {
+  display: none;
+  position: absolute;
+  inset: 100% 0 auto;
+  flex-direction: column;
+  padding: 0.5rem var(--sc-page-gutter) 1.5rem;
+  background: var(--sc-surface-container-lowest);
+  border-bottom: 1px solid var(--sc-outline-variant);
+}
+.open { display: flex; }
+.link { padding: 0.875rem 0; color: var(--sc-on-surface); font-weight: 700; }
+.active { color: var(--sc-primary); }
+.cta {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--sc-radius-lg);
+  background: var(--sc-primary-bright);
+  color: var(--sc-on-primary-container);
+  font-weight: 700;
+  text-align: center;
+}
+.cta:hover { background: var(--sc-primary-container); }
+
+.person { position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0; color: var(--sc-on-surface); font-weight: 700; }
+.badge { position: absolute; top: 0.25rem; left: 0.875rem; min-width: 1.5rem; padding: 0 0.25rem; border-radius: 999px; background: var(--sc-error); color: var(--sc-on-error); font-size: 0.9375rem; line-height: 1.5rem; text-align: center; }
+
+@media (min-width: 68rem) {
+  .onlyMenu { display: none; }
+  .badge { top: 0; }
+  .toggle { display: none; }
+  .nav { display: flex; position: static; flex-direction: row; align-items: center; gap: 1.75rem; padding: 0; border: none; }
+  .link { padding: 0.5rem 0; border-block: 3px solid transparent; }
+  .link:hover { color: var(--sc-primary); }
+  .active { border-bottom-color: var(--sc-primary-bright); }
+  .cta { margin: 0; }
+}

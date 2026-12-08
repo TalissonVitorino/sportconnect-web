@@ -1,0 +1,2 @@
+.map { position: relative; z-index: 0; height: clamp(22rem, 65vh, 40rem); border-radius: var(--sc-radius-xl); font-family: inherit; }
+.pin { display: grid; place-items: center; border-radius: var(--sc-radius-sm); background: var(--sc-primary); color: var(--sc-on-primary); font-size: 1rem; font-weight: 700; }
