@@ -2,29 +2,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border: none;
-  border-radius: var(--sc-radius-full);
-  font-family: var(--sc-font-body);
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--sc-radius-lg);
   font-weight: 700;
-  font-size: 15px;
-  padding: 13px 22px;
-  line-height: 1;
-  transition: filter 0.15s ease, background 0.15s ease, transform 0.05s ease;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  transition: background 0.15s ease;
 }
-.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--sc-surface-container-highest); color: var(--sc-on-surface-variant); }
 .full { width: 100%; }
-
 .primary { background: var(--sc-primary); color: var(--sc-on-primary); }
-.primary:hover { filter: brightness(1.06); }
-
-.bright { background: var(--sc-primary-bright); color: #06371b; box-shadow: var(--sc-shadow-fab); }
-.bright:hover { filter: brightness(1.03); }
-
-.tonal { background: var(--sc-primary-container); color: var(--sc-on-primary-container); }
-.secondary { background: var(--sc-secondary-container); color: var(--sc-on-secondary-container); }
-
-.outline { background: transparent; color: var(--sc-primary); border: 1.5px solid var(--sc-outline); }
-.text { background: transparent; color: var(--sc-primary); padding: 11px 12px; }
-.text:hover { background: var(--sc-surface-container); }
+.primary:hover:not(:disabled) { background: #005323; }
+.bright { background: var(--sc-primary-bright); color: var(--sc-on-primary-container); }
+.bright:hover:not(:disabled) { background: var(--sc-primary-container); }
+.outline { background: transparent; color: var(--sc-primary); border-color: var(--sc-outline); }
+.outline:hover:not(:disabled) { border-color: var(--sc-primary); }
+.text { background: transparent; color: var(--sc-primary); padding-inline: 0.75rem; }
+.text:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 0.2em; }
+.danger { background: transparent; color: var(--sc-error); border-color: var(--sc-outline); }
+.danger:hover:not(:disabled) { border-color: var(--sc-error); }

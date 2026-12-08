@@ -1,20 +1,14 @@
-.header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  margin-left: -8px;
-}
+.header { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 .back {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
   border: none;
-  background: transparent;
-  color: var(--sc-on-surface);
+  background: none;
+  color: var(--sc-primary);
+  font-weight: 700;
 }
-.back:hover { background: var(--sc-surface-container); }
-.title { font-size: 24px; font-weight: 700; }
+.back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.title { margin-top: 0.5rem; }

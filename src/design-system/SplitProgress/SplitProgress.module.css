@@ -5,7 +5,7 @@
 }
 .seg {
   flex: 1;
-  height: 8px;
+  height: 0.625rem;
   border-radius: var(--sc-radius-full);
   background: var(--sc-surface-container-highest);
 }
